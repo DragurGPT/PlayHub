@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlayHub – Dark Store</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="navbar">
+      <div class="logo">PlayHub</div>
+      <div class="search">
+        <input type="text" placeholder="Suche nach Spielen" />
+        <button class="btn btn-primary">Suche</button>
+      </div>
+      <button class="btn btn-ghost" onclick="openModal('loginModal')">Login</button>
+      <button class="btn btn-primary" onclick="openModal('cartModal')">Warenkorb</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <p class="meta">Top-Seller der Woche</p>
+      <h1>Night City Stories</h1>
+      <p>Atmosphärisches Sci-Fi-Adventure mit Koop-Option und deutschen Voice-Overs.</p>
+      <div style="display:flex; gap:12px; align-items:center;">
+        <button class="btn btn-primary">Zum Spiel</button>
+        <span class="meta">-30% nur bis Sonntag</span>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="title">Preis</div>
+        <div class="price">29,99 € <span class="discount">19,99 €</span></div>
+        <div class="meta">inkl. 19% MwSt.</div>
+        <button class="btn btn-primary" onclick="addToCart('Night City Stories')">In den Warenkorb</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="cards">
+    <div class="section-title">
+      <h2>Neuheiten</h2>
+      <a href="#">Alle anzeigen</a>
+    </div>
+    <div class="card-grid" id="gameGrid"></div>
+  </section>
+
+  <section class="cards">
+    <div class="section-title">
+      <h2>Community-Highlights</h2>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <div class="title">Reviews</div>
+        <div class="meta">Verifizierte Käufe, Moderation, Abuse-Reports</div>
+        <button class="btn btn-ghost">Mehr erfahren</button>
+      </div>
+      <div class="card">
+        <div class="title">Freunde & Badges</div>
+        <div class="meta">Freundschaftsanfragen, Badges, Spielzeit-Tracking</div>
+        <button class="btn btn-ghost">Zum Profil</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">© 2024 PlayHub – Darkmode Experience</div>
+
+  <div class="modal" id="loginModal">
+    <div class="modal-content">
+      <h3>Login</h3>
+      <div class="form-group">
+        <label for="email">E-Mail</label>
+        <input id="email" type="email" placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label for="password">Passwort</label>
+        <input id="password" type="password" placeholder="••••••••" />
+      </div>
+      <button class="btn btn-primary" onclick="submitLogin()">Anmelden</button>
+      <button class="btn btn-ghost" onclick="closeModal('loginModal')">Schließen</button>
+    </div>
+  </div>
+
+  <div class="modal" id="cartModal">
+    <div class="modal-content">
+      <h3>Warenkorb</h3>
+      <div id="cartItems" class="meta">Keine Artikel im Warenkorb.</div>
+      <div style="margin-top:12px; display:flex; gap:8px;">
+        <button class="btn btn-primary">Zur Kasse</button>
+        <button class="btn btn-ghost" onclick="closeModal('cartModal')">Schließen</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
